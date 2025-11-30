@@ -1,0 +1,27 @@
+黑龙江外国语学院
+本科毕业论文（设计）任务书
+学院	信息工程学院	专业班级	2024级计算机科学与技术（大三）4班
+学生姓名	孙访	学号	2440316
+指导教师姓名	高欣宇	职称	高级工程师
+论文(设计)题目	（中文）基于PP-YOLOE+的NightOwls夜间行人检测方法研究
+	（外文）无
+课题来源	专业理论☑ 社会实践□  工程实践□  学科竞赛□   导师课题□  
+大创项目□  社会委托服务项目□  行企需要□   其他□
+是否在实验/实习/工程实践/社会调查中完成	 是☑      否□
+主要内容与要求： 
+毕业论文题目符合计算机科学与技术专业的培养目标，结合自主学习，能够使用恰当的开发方式展开实践并完成毕业论文的撰写。该生研究的主要内容为基于PP-YOLOE+的NightOwls夜间行人检测方法研究。通过自学人工智能、机器学习、深度学习的技术，能够使用python以及机器学习、深度学习方法，借助NightOwls（公共数据集）设计并实现使用PP-YOLOE+ NightOwls、YOLOv5s、Faster R-CNN三个方法解决夜间行人检测方法研究的问题。采用多种评价指标通过对比实验分析适对于夜间行人检测方法研究的PP-YOLOE+ NightOwls方法的效果。并设计可视化交互界面，实现对使用者友好的互动。具体毕业设计要求如下：
+1. 能够自行学习机器学习、深度学习有关知识并运用。
+2. 能够查找数据集并下载使用与分析。
+3. 能够分别使用三种不同的机器学习模型实现对夜间行人检测方法的研究。
+4. 能够采用多种评价指标进行对比实验分析。
+5. 能够设计使用者友好的互动界面。
+6. 能够在规定的时间内顺利完成实验，并撰写符合学术要求的毕业论文。
+7. 毕业论文符合模板要求，查重满足维普20%重复率以下。
+主要推荐参考文献、研究资源：
+[1]Yuan J, Barmpoutis P, Stathaki T. Effectiveness of Vision Transformer for fast and accurate single-stage pedestrian detection[J]. Advances in Neural Information Processing Systems, 2022, 35: 27427-27440.
+[2]Tolstikhin I O, Houlsby N, Kolesnikov A, et al. MLP-Mixer: An all-MLP architecture for vision[J]. Advances in Neural Information Processing Systems, 2021, 34: 24261-24272.
+[3]Lin Z, Pei W, Chen F, et al. Pedestrian detection by exemplar-guided contrastive learning[J]. IEEE Transactions on Image Processing, 2022, 32: 2003-2016.
+[4]Xie J, Xiang J, Chen J, et al. Contrastive learning of class-agnostic activation map for weakly supervised object localization and semantic segmentation[J]. arXiv preprint arXiv:2203.13505, 2022.
+[5]Yuan J, Barmpoutis P, Stathaki T. Effectiveness of Vision Transformer for fast and accurate single-stage pedestrian detection[J]. Advances in Neural Information Processing Systems, 2022, 35: 27427-27440.
+指导教师签字	 	日期	2025年10月30日
+

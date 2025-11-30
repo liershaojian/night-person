@@ -1,0 +1,12 @@
+# Web框架
+flask
+werkzeug
+
+# 深度学习框架（根据硬件选择安装其一）
+# paddlepaddle-gpu  # 有NVIDIA GPU时安装
+# paddlepaddle      # CPU版本或AMD GPU时安装
+
+# 图像处理
+opencv-python
+numpy
+Pillow

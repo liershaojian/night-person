@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700">
+  <defs>
+    <style>
+      .box { fill: #e8f4f8; stroke: #2c5aa0; stroke-width: 2; }
+      .frontend { fill: #a29bfe; }
+      .backend { fill: #fdcb6e; }
+      .model { fill: #55efc4; }
+      .storage { fill: #fab1a0; }
+      .text { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 14px; fill: #2d3436; }
+      .title { font-size: 18px; font-weight: bold; }
+      .subtitle { font-size: 12px; fill: #636e72; }
+      .arrow { stroke: #2d3436; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .dashed { stroke-dasharray: 5,5; }
+      .component { font-size: 13px; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#2d3436" />
+    </marker>
+  </defs>
+  
+  <!-- 标题 -->
+  <text x="500" y="35" class="text title" text-anchor="middle">夜间行人检测Web系统架构图</text>
+  <text x="500" y="55" class="subtitle" text-anchor="middle">基于Flask + PP-YOLOE+的B/S架构</text>
+  
+  <!-- 用户层 -->
+  <text x="100" y="100" class="text" font-weight="bold">用户层</text>
+  <rect x="100" y="110" width="800" height="80" rx="5" class="box frontend"/>
+  <text x="500" y="135" class="text title" text-anchor="middle">Web浏览器</text>
+  
+  <rect x="130" y="150" width="200" height="30" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="230" y="172" class="component" text-anchor="middle">图像上传模块</text>
+  
+  <rect x="360" y="150" width="200" height="30" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="460" y="172" class="component" text-anchor="middle">参数设置模块</text>
+  
+  <rect x="590" y="150" width="200" height="30" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="690" y="172" class="component" text-anchor="middle">结果展示模块</text>
+  
+  <!-- HTTP请求/响应箭头 -->
+  <path d="M 250 190 L 250 240" class="arrow"/>
+  <text x="260" y="220" class="subtitle">HTTP POST</text>
+  <text x="260" y="235" class="subtitle">(上传图像)</text>
+  
+  <path d="M 690 240 L 690 190" class="arrow"/>
+  <text x="700" y="220" class="subtitle">HTTP Response</text>
+  <text x="700" y="235" class="subtitle">(JSON结果)</text>
+  
+  <!-- 后端服务层 -->
+  <text x="100" y="260" class="text" font-weight="bold">后端服务层</text>
+  <rect x="100" y="270" width="800" height="200" rx="5" class="box backend"/>
+  <text x="500" y="295" class="text title" text-anchor="middle">Flask Web服务器</text>
+  
+  <!-- Flask路由模块 -->
+  <rect x="130" y="310" width="230" height="140" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="245" y="330" class="text" text-anchor="middle" font-weight="bold">路由控制器</text>
+  
+  <rect x="150" y="345" width="190" height="25" rx="2" fill="#dfe6e9"/>
+  <text x="245" y="362" class="component" text-anchor="middle">@app.route('/upload')</text>
+  
+  <rect x="150" y="375" width="190" height="25" rx="2" fill="#dfe6e9"/>
+  <text x="245" y="392" class="component" text-anchor="middle">@app.route('/detect')</text>
+  
+  <rect x="150" y="405" width="190" height="25" rx="2" fill="#dfe6e9"/>
+  <text x="245" y="422" class="component" text-anchor="middle">@app.route('/result')</text>
+  
+  <!-- 业务逻辑模块 -->
+  <rect x="390" y="310" width="230" height="140" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="505" y="330" class="text" text-anchor="middle" font-weight="bold">业务逻辑</text>
+  
+  <rect x="410" y="345" width="190" height="25" rx="2" fill="#dfe6e9"/>
+  <text x="505" y="362" class="component" text-anchor="middle">图像预处理</text>
+  
+  <rect x="410" y="375" width="190" height="25" rx="2" fill="#dfe6e9"/>
+  <text x="505" y="392" class="component" text-anchor="middle">检测结果后处理</text>
+  
+  <rect x="410" y="405" width="190" height="25" rx="2" fill="#dfe6e9"/>
+  <text x="505" y="422" class="component" text-anchor="middle">结果可视化</text>
+  
+  <!-- 数据管理模块 -->
+  <rect x="650" y="310" width="230" height="140" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="765" y="330" class="text" text-anchor="middle" font-weight="bold">数据管理</text>
+  
+  <rect x="670" y="345" width="190" height="25" rx="2" fill="#dfe6e9"/>
+  <text x="765" y="362" class="component" text-anchor="middle">文件上传处理</text>
+  
+  <rect x="670" y="375" width="190" height="25" rx="2" fill="#dfe6e9"/>
+  <text x="765" y="392" class="component" text-anchor="middle">临时文件管理</text>
+  
+  <rect x="670" y="405" width="190" height="25" rx="2" fill="#dfe6e9"/>
+  <text x="765" y="422" class="component" text-anchor="middle">结果缓存</text>
+  
+  <!-- 后端内部箭头 -->
+  <path d="M 360 360 L 390 360" class="arrow"/>
+  <path d="M 620 380 L 650 380" class="arrow"/>
+  
+  <!-- 模型推理层 -->
+  <text x="100" y="500" class="text" font-weight="bold">模型推理层</text>
+  <rect x="100" y="510" width="800" height="100" rx="5" class="box model"/>
+  <text x="500" y="535" class="text title" text-anchor="middle">PP-YOLOE+ 检测模型</text>
+  
+  <rect x="160" y="550" width="200" height="45" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="260" y="572" class="component" text-anchor="middle">模型加载</text>
+  <text x="260" y="588" class="subtitle" text-anchor="middle">PaddlePaddle</text>
+  
+  <rect x="400" y="550" width="200" height="45" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="500" y="572" class="component" text-anchor="middle">前向推理</text>
+  <text x="500" y="588" class="subtitle" text-anchor="middle">Inference Engine</text>
+  
+  <rect x="640" y="550" width="200" height="45" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="740" y="572" class="component" text-anchor="middle">NMS后处理</text>
+  <text x="740" y="588" class="subtitle" text-anchor="middle">Non-Maximum Suppression</text>
+  
+  <!-- 推理层内部箭头 -->
+  <path d="M 360 572 L 400 572" class="arrow"/>
+  <path d="M 600 572 L 640 572" class="arrow"/>
+  
+  <!-- 后端到模型层箭头 -->
+  <path d="M 505 470 L 505 510" class="arrow"/>
+  <text x="515" y="495" class="subtitle">调用检测接口</text>
+  
+  <!-- 模型到后端箭头 -->
+  <path d="M 460 510 L 460 470" class="arrow"/>
+  <text x="380" y="495" class="subtitle">返回检测结果</text>
+  
+  <!-- 数据存储层 -->
+  <text x="100" y="640" class="text" font-weight="bold">数据存储层</text>
+  <rect x="100" y="650" width="800" height="50" rx="5" class="box storage"/>
+  
+  <rect x="180" y="660" width="180" height="30" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="270" y="682" class="component" text-anchor="middle">上传图像存储</text>
+  
+  <rect x="410" y="660" width="180" height="30" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="500" y="682" class="component" text-anchor="middle">检测结果存储</text>
+  
+  <rect x="640" y="660" width="180" height="30" rx="3" fill="white" stroke="#2c5aa0"/>
+  <text x="730" y="682" class="component" text-anchor="middle">模型权重文件</text>
+  
+  <!-- 存储层到后端虚线 -->
+  <path d="M 270 650 L 270 620 L 765 620 L 765 450" class="arrow dashed"/>
+  <path d="M 500 650 L 500 630 L 505 630 L 505 450" class="arrow dashed"/>
+  <path d="M 730 650 L 730 625 L 740 625 L 740 595" class="arrow dashed"/>
+  
+  <!-- 技术栈说明 -->
+  <rect x="50" y="120" width="25" height="15" rx="2" class="frontend"/>
+  <text x="80" y="132" class="subtitle">前端: HTML5 + CSS3 + JavaScript</text>
+  
+  <rect x="50" y="280" width="25" height="15" rx="2" class="backend"/>
+  <text x="80" y="292" class="subtitle">后端: Python 3.8 + Flask 2.0</text>
+  
+  <rect x="50" y="520" width="25" height="15" rx="2" class="model"/>
+  <text x="80" y="532" class="subtitle">推理: PaddlePaddle 2.4 + PP-YOLOE+</text>
+  
+  <rect x="50" y="660" width="25" height="15" rx="2" class="storage"/>
+  <text x="80" y="672" class="subtitle">存储: 本地文件系统</text>
+</svg>

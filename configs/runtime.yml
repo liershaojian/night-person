@@ -1,0 +1,25 @@
+use_gpu: true
+use_xpu: false
+use_mlu: false
+use_npu: false
+use_gcu: false
+log_iter: 20
+save_dir: output
+snapshot_epoch: 1  # 每隔多少个epoch保存一次模型,1表示每个epoch都保存
+print_flops: false
+print_params: false
+
+# 模型保存设置说明:
+# save_dir: 模型保存的根目录
+# snapshot_epoch: 模型保存间隔(epoch),建议设置为5或10以节省磁盘空间
+# 训练过程中会自动保存:
+#   - model_final.pdparams: 最后一个epoch的模型
+#   - best_model.pdparams: 验证集上表现最好的模型
+#   - {epoch}.pdparams: 每个snapshot_epoch保存的模型
+
+# Exporting the model
+export:
+  post_process: True  # Whether post-processing is included in the network when export model.
+  nms: True           # Whether NMS is included in the network when export model.
+  benchmark: False    # It is used to testing model performance, if set `True`, post-process and NMS will not be exported.
+  fuse_conv_bn: False

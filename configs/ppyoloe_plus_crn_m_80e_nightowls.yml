@@ -1,0 +1,28 @@
+_BASE_: [
+  './_base_/nightowls_detection.yml',
+  './runtime.yml',
+  './ppyoloe/_base_/optimizer_80e.yml',
+  './ppyoloe/_base_/ppyoloe_plus_crn.yml',
+  './ppyoloe/_base_/ppyoloe_plus_reader.yml',
+]
+
+pretrain_weights: https://paddledet.bj.bcebos.com/models/ppyoloe_plus_crn_m_80e_coco.pdparams
+weights: output/ppyoloe_plus_crn_m_80e_nightowls/model_final
+
+epoch: 80
+LearningRate:
+  base_lr: 0.001
+  schedulers:
+    - !CosineDecay
+      max_epochs: 96
+    - !LinearWarmup
+      start_factor: 0.
+      epochs: 5
+
+OptimizerBuilder:
+  optimizer:
+    momentum: 0.9
+    type: Momentum
+  regularizer:
+    factor: 0.0005
+    type: L2

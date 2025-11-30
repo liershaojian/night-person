@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NightOwls夜间行人检测系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-moon"></i>
+                <span>NightOwls检测系统</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="active"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> 历史记录</a></li>
+                <li><a href="/about"><i class="fas fa-info-circle"></i> 关于</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="container main-content">
+        <!-- 标题区域 -->
+        <div class="header-section">
+            <h1><i class="fas fa-walking"></i> 夜间行人检测系统</h1>
+            <p class="subtitle">基于PP-YOLOE+的NightOwls夜间场景行人检测</p>
+        </div>
+
+        <!-- 上传区域 -->
+        <div class="upload-section card">
+            <h2><i class="fas fa-upload"></i> 上传图片进行检测</h2>
+            
+            <!-- 参数设置 -->
+            <div class="params-section">
+                <div class="param-group">
+                    <label for="threshold">
+                        <i class="fas fa-sliders-h"></i> 检测阈值:
+                        <span id="threshold-value">0.50</span>
+                    </label>
+                    <input type="range" id="threshold" min="0.1" max="0.9" step="0.05" value="0.5">
+                    <small>调整此值以控制检测灵敏度(值越高越严格)</small>
+                </div>
+            </div>
+
+            <!-- 文件上传 -->
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <p class="upload-text">点击或拖拽图片到此处上传</p>
+                <p class="upload-hint">支持 JPG、PNG、JPEG、BMP 格式，最大 16MB</p>
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <button class="btn btn-primary" id="upload-btn">
+                    <i class="fas fa-folder-open"></i> 选择图片
+                </button>
+            </div>
+
+            <!-- 进度条 -->
+            <div class="progress-container" id="progress-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-text" id="progress-text">处理中...</p>
+            </div>
+        </div>
+
+        <!-- 结果展示区域 -->
+        <div class="results-section" id="results-section" style="display: none;">
+            <div class="card">
+                <h2><i class="fas fa-chart-bar"></i> 检测结果</h2>
+                
+                <!-- 统计信息 -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pedestrian-count">0</h3>
+                            <p>检测到的行人</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percent"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="avg-confidence">0%</h3>
+                            <p>平均置信度</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="process-time">0s</h3>
+                            <p>处理时间</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片对比 -->
+                <div class="image-comparison">
+                    <div class="image-box">
+                        <h3><i class="fas fa-image"></i> 原始图片</h3>
+                        <img id="original-image" src="" alt="原始图片">
+                    </div>
+                    <div class="image-box">
+                        <h3><i class="fas fa-search"></i> 检测结果</h3>
+                        <img id="result-image" src="" alt="检测结果">
+                    </div>
+                </div>
+
+                <!-- 详细检测信息 -->
+                <div class="detection-details">
+                    <h3><i class="fas fa-list"></i> 详细检测信息</h3>
+                    <div class="table-container">
+                        <table id="detection-table">
+                            <thead>
+                                <tr>
+                                    <th>序号</th>
+                                    <th>类别</th>
+                                    <th>置信度</th>
+                                    <th>位置 (x, y, w, h)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detection-tbody">
+                                <!-- 动态填充 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="action-buttons">
+                    <button class="btn btn-success" id="download-btn">
+                        <i class="fas fa-download"></i> 下载结果图片
+                    </button>
+                    <button class="btn btn-secondary" id="new-detection-btn">
+                        <i class="fas fa-redo"></i> 新的检测
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 NightOwls夜间行人检测系统 | 基于PP-YOLOE+ | 毕业设计项目</p>
+        </div>
+    </footer>
+
+    <!-- 提示消息 -->
+    <div class="toast" id="toast"></div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+python validate_setup.py          # 环境检查
+python tools/train.py -c config   # 训练
+python tools/eval.py -c config    # 评估
+python tools/infer.py -c config   # 推理

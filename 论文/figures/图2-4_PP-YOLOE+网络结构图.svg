@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <style>
+      .box { fill: #e8f4f8; stroke: #2c5aa0; stroke-width: 2; }
+      .backbone { fill: #ffeaa7; }
+      .neck { fill: #dfe6e9; }
+      .head { fill: #fab1a0; }
+      .text { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 14px; fill: #2d3436; }
+      .title { font-size: 16px; font-weight: bold; }
+      .arrow { stroke: #2d3436; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .label { font-size: 12px; fill: #636e72; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#2d3436" />
+    </marker>
+  </defs>
+  
+  <!-- 标题 -->
+  <text x="600" y="30" class="text title" text-anchor="middle">PP-YOLOE+ 网络结构</text>
+  
+  <!-- 输入图像 -->
+  <rect x="520" y="60" width="160" height="40" rx="5" class="box" style="fill: #74b9ff;"/>
+  <text x="600" y="85" class="text" text-anchor="middle">输入图像 640×640×3</text>
+  
+  <!-- Backbone -->
+  <text x="100" y="140" class="text title">Backbone (CSPRepResNet)</text>
+  
+  <!-- C1 -->
+  <rect x="50" y="160" width="120" height="60" rx="5" class="box backbone"/>
+  <text x="110" y="185" class="text" text-anchor="middle">Stem</text>
+  <text x="110" y="205" class="label" text-anchor="middle">320×320×64</text>
+  
+  <!-- C2 -->
+  <rect x="200" y="160" width="120" height="60" rx="5" class="box backbone"/>
+  <text x="260" y="185" class="text" text-anchor="middle">Stage1</text>
+  <text x="260" y="205" class="label" text-anchor="middle">160×160×128</text>
+  
+  <!-- C3 -->
+  <rect x="350" y="160" width="120" height="60" rx="5" class="box backbone"/>
+  <text x="410" y="185" class="text" text-anchor="middle">Stage2</text>
+  <text x="410" y="205" class="label" text-anchor="middle">80×80×256</text>
+  
+  <!-- C4 -->
+  <rect x="500" y="160" width="120" height="60" rx="5" class="box backbone"/>
+  <text x="560" y="185" class="text" text-anchor="middle">Stage3</text>
+  <text x="560" y="205" class="label" text-anchor="middle">40×40×512</text>
+  
+  <!-- C5 -->
+  <rect x="650" y="160" width="120" height="60" rx="5" class="box backbone"/>
+  <text x="710" y="185" class="text" text-anchor="middle">Stage4</text>
+  <text x="710" y="205" class="label" text-anchor="middle">20×20×1024</text>
+  
+  <!-- 箭头：输入到Backbone -->
+  <path d="M 600 100 L 600 130 L 110 130 L 110 160" class="arrow"/>
+  
+  <!-- Backbone内部箭头 -->
+  <path d="M 170 190 L 200 190" class="arrow"/>
+  <path d="M 320 190 L 350 190" class="arrow"/>
+  <path d="M 470 190 L 500 190" class="arrow"/>
+  <path d="M 620 190 L 650 190" class="arrow"/>
+  
+  <!-- Neck -->
+  <text x="100" y="280" class="text title">Neck (CSP-PAN)</text>
+  
+  <!-- 自顶向下路径 -->
+  <rect x="500" y="310" width="120" height="50" rx="5" class="box neck"/>
+  <text x="560" y="340" class="text" text-anchor="middle">P5: 20×20×512</text>
+  
+  <rect x="350" y="380" width="120" height="50" rx="5" class="box neck"/>
+  <text x="410" y="410" class="text" text-anchor="middle">P4: 40×40×256</text>
+  
+  <rect x="200" y="450" width="120" height="50" rx="5" class="box neck"/>
+  <text x="260" y="480" class="text" text-anchor="middle">P3: 80×80×128</text>
+  
+  <!-- 自底向上路径 -->
+  <rect x="650" y="450" width="120" height="50" rx="5" class="box neck"/>
+  <text x="710" y="480" class="text" text-anchor="middle">N3: 80×80×128</text>
+  
+  <rect x="800" y="380" width="120" height="50" rx="5" class="box neck"/>
+  <text x="860" y="410" class="text" text-anchor="middle">N4: 40×40×256</text>
+  
+  <rect x="950" y="310" width="120" height="50" rx="5" class="box neck"/>
+  <text x="1010" y="340" class="text" text-anchor="middle">N5: 20×20×512</text>
+  
+  <!-- Neck箭头 - 自顶向下 -->
+  <path d="M 710 220 L 710 250 L 560 250 L 560 310" class="arrow"/>
+  <path d="M 560 220 L 560 250 L 480 250 L 480 310" class="arrow" style="opacity: 0.5;"/>
+  <path d="M 560 360 L 410 360 L 410 380" class="arrow"/>
+  <path d="M 410 430 L 260 430 L 260 450" class="arrow"/>
+  
+  <!-- Neck箭头 - 自底向上 -->
+  <path d="M 320 475 L 650 475" class="arrow"/>
+  <path d="M 710 450 L 710 430 L 800 430 L 860 430" class="arrow"/>
+  <path d="M 860 380 L 860 360 L 1010 360" class="arrow"/>
+  
+  <!-- 融合连接 -->
+  <path d="M 560 310 L 580 290 L 650 290 L 1010 290 L 1010 310" class="arrow" style="stroke-dasharray: 5,5;"/>
+  <path d="M 410 380 L 430 360 L 500 360 L 860 360 L 860 380" class="arrow" style="stroke-dasharray: 5,5;"/>
+  <path d="M 260 450 L 280 430 L 350 430 L 710 430 L 710 450" class="arrow" style="stroke-dasharray: 5,5;"/>
+  
+  <!-- Head -->
+  <text x="100" y="570" class="text title">Head (Decoupled Head)</text>
+  
+  <!-- 三个检测头 -->
+  <rect x="630" y="580" width="150" height="80" rx="5" class="box head"/>
+  <text x="705" y="605" class="text" text-anchor="middle">大目标检测头</text>
+  <text x="705" y="625" class="label" text-anchor="middle">20×20×(cls+reg)</text>
+  <text x="705" y="645" class="label" text-anchor="middle">分类分支 + 定位分支</text>
+  
+  <rect x="420" y="580" width="150" height="80" rx="5" class="box head"/>
+  <text x="495" y="605" class="text" text-anchor="middle">中目标检测头</text>
+  <text x="495" y="625" class="label" text-anchor="middle">40×40×(cls+reg)</text>
+  <text x="495" y="645" class="label" text-anchor="middle">分类分支 + 定位分支</text>
+  
+  <rect x="210" y="580" width="150" height="80" rx="5" class="box head"/>
+  <text x="285" y="605" class="text" text-anchor="middle">小目标检测头</text>
+  <text x="285" y="625" class="label" text-anchor="middle">80×80×(cls+reg)</text>
+  <text x="285" y="645" class="label" text-anchor="middle">分类分支 + 定位分支</text>
+  
+  <!-- Neck到Head的箭头 -->
+  <path d="M 1010 360 L 1010 540 L 705 540 L 705 580" class="arrow"/>
+  <path d="M 860 430 L 860 540 L 495 540 L 495 580" class="arrow"/>
+  <path d="M 710 475 L 710 540 L 285 540 L 285 580" class="arrow"/>
+  
+  <!-- 输出 -->
+  <rect x="350" y="710" width="500" height="50" rx="5" class="box" style="fill: #55efc4;"/>
+  <text x="600" y="740" class="text" text-anchor="middle">输出：边界框 + 类别概率 + 置信度</text>
+  
+  <!-- Head到输出的箭头 -->
+  <path d="M 285 660 L 285 690 L 500 690 L 500 710" class="arrow"/>
+  <path d="M 495 660 L 495 690 L 600 690 L 600 710" class="arrow"/>
+  <path d="M 705 660 L 705 690 L 700 690 L 700 710" class="arrow"/>
+  
+  <!-- 特性标注 -->
+  <text x="30" y="750" class="label">特点:</text>
+  <text x="30" y="770" class="label">• Anchor-free 解耦头设计</text>
+  <text x="30" y="785" class="label">• Task Alignment Learning</text>
+  
+  <text x="950" y="750" class="label">损失函数:</text>
+  <text x="950" y="770" class="label">• VariFocal Loss (分类)</text>
+  <text x="950" y="785" class="label">• GIoU Loss (定位)</text>
+</svg>

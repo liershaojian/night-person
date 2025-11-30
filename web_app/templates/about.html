@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 - NightOwls检测系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-moon"></i>
+                <span>NightOwls检测系统</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> 历史记录</a></li>
+                <li><a href="/about" class="active"><i class="fas fa-info-circle"></i> 关于</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <div class="container main-content">
+        <div class="card">
+            <h1><i class="fas fa-info-circle"></i> 关于本系统</h1>
+            
+            <div style="line-height: 1.8;">
+                <h2>📖 项目简介</h2>
+                <p>
+                    NightOwls夜间行人检测系统是一个基于深度学习的智能视觉识别系统，专门用于夜间场景下的行人检测。
+                    本系统采用百度飞桨（PaddlePaddle）深度学习框架，使用PP-YOLOE+高性能目标检测模型，
+                    能够在低光照、复杂夜间环境下准确识别行人目标。
+                </p>
+
+                <h2>🎯 核心技术</h2>
+                <ul>
+                    <li><strong>深度学习框架</strong>: PaddlePaddle 2.3+</li>
+                    <li><strong>检测模型</strong>: PP-YOLOE+ (端到端目标检测器)</li>
+                    <li><strong>数据集</strong>: NightOwls (夜间行人检测数据集)</li>
+                    <li><strong>Web框架</strong>: Flask (轻量级Python Web框架)</li>
+                    <li><strong>前端技术</strong>: HTML5, CSS3, JavaScript (ES6+)</li>
+                </ul>
+
+                <h2>✨ 主要特点</h2>
+                <ul>
+                    <li>🌙 <strong>夜间优化</strong>: 专门针对夜间低光照场景优化</li>
+                    <li>⚡ <strong>实时检测</strong>: 快速准确的行人检测能力</li>
+                    <li>🎨 <strong>可视化结果</strong>: 直观的检测结果展示</li>
+                    <li>📊 <strong>详细统计</strong>: 检测数量、置信度等信息</li>
+                    <li>💾 <strong>结果保存</strong>: 支持检测结果图片下载</li>
+                    <li>⚙️ <strong>参数调节</strong>: 可调节检测阈值</li>
+                </ul>
+
+                <h2>🔬 技术原理</h2>
+                <p>
+                    <strong>PP-YOLOE+</strong> 是百度飞桨推出的高性能目标检测模型，具有以下优势：
+                </p>
+                <ul>
+                    <li>采用Anchor-free设计，简化检测流程</li>
+                    <li>使用CSPRepResNet骨干网络，增强特征提取能力</li>
+                    <li>集成Task Alignment Learning，提升检测精度</li>
+                    <li>支持混合精度训练，加速训练过程</li>
+                    <li>在COCO数据集上达到SOTA性能</li>
+                </ul>
+
+                <h2>📚 应用场景</h2>
+                <ul>
+                    <li>🚗 <strong>智能驾驶</strong>: 夜间行人检测预警</li>
+                    <li>🏙️ <strong>智慧城市</strong>: 夜间安防监控</li>
+                    <li>🚶 <strong>交通安全</strong>: 行人过街检测</li>
+                    <li>🏪 <strong>商业分析</strong>: 夜间客流统计</li>
+                    <li>🎓 <strong>科研教学</strong>: 计算机视觉研究</li>
+                </ul>
+
+                <h2>👨‍🎓 作者信息</h2>
+                <p>
+                    本系统为本科毕业设计项目：<br>
+                    <strong>题目</strong>: 基于PP-YOLOE+的NightOwls夜间行人检测方法研究<br>
+                    <strong>技术栈</strong>: PaddlePaddle + PP-YOLOE+ + Flask<br>
+                    <strong>开发时间</strong>: 2025年<br>
+                </p>
+
+                <h2>📄 开源协议</h2>
+                <p>
+                    本项目基于 Apache License 2.0 开源协议。<br>
+                    PaddleDetection: <a href="https://github.com/PaddlePaddle/PaddleDetection" target="_blank">
+                        https://github.com/PaddlePaddle/PaddleDetection
+                    </a>
+                </p>
+
+                <h2>🙏 致谢</h2>
+                <ul>
+                    <li>感谢百度飞桨团队提供的PaddleDetection框架</li>
+                    <li>感谢NightOwls数据集作者的开源贡献</li>
+                    <li>感谢导师的悉心指导</li>
+                </ul>
+
+                <h2>📧 联系方式</h2>
+                <p>
+                    如有问题或建议，欢迎反馈！<br>
+                    Email: your.email@example.com
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 NightOwls夜间行人检测系统 | 基于PP-YOLOE+ | 毕业设计项目</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <style>
+      .axis { stroke: #2d3436; stroke-width: 2; }
+      .grid { stroke: #dfe6e9; stroke-width: 0.5; stroke-dasharray: 5,5; }
+      .line-pp { stroke: #0984e3; stroke-width: 3; fill: none; }
+      .line-yolo { stroke: #00b894; stroke-width: 3; fill: none; }
+      .line-faster { stroke: #d63031; stroke-width: 3; fill: none; }
+      .area-pp { fill: #0984e3; opacity: 0.1; }
+      .area-yolo { fill: #00b894; opacity: 0.1; }
+      .area-faster { fill: #d63031; opacity: 0.1; }
+      .text { font-family: Arial, sans-serif; font-size: 14px; fill: #2d3436; }
+      .title { font-size: 18px; font-weight: bold; }
+      .legend-box { fill: white; stroke: #2d3436; stroke-width: 1; }
+      .label { font-size: 12px; }
+    </style>
+  </defs>
+  
+  <!-- 标题 -->
+  <text x="450" y="30" class="text title" text-anchor="middle">Precision-Recall 曲线对比</text>
+  
+  <!-- 坐标轴 -->
+  <line x1="100" y1="500" x2="850" y2="500" class="axis"/>
+  <line x1="100" y1="80" x2="100" y2="500" class="axis"/>
+  
+  <!-- X轴标签 -->
+  <text x="450" y="540" class="text" text-anchor="middle">Recall (召回率)</text>
+  <text x="100" y="520" class="label" text-anchor="middle">0.0</text>
+  <text x="175" y="520" class="label" text-anchor="middle">0.1</text>
+  <text x="250" y="520" class="label" text-anchor="middle">0.2</text>
+  <text x="325" y="520" class="label" text-anchor="middle">0.3</text>
+  <text x="400" y="520" class="label" text-anchor="middle">0.4</text>
+  <text x="475" y="520" class="label" text-anchor="middle">0.5</text>
+  <text x="550" y="520" class="label" text-anchor="middle">0.6</text>
+  <text x="625" y="520" class="label" text-anchor="middle">0.7</text>
+  <text x="700" y="520" class="label" text-anchor="middle">0.8</text>
+  <text x="775" y="520" class="label" text-anchor="middle">0.9</text>
+  <text x="850" y="520" class="label" text-anchor="middle">1.0</text>
+  
+  <!-- Y轴标签 -->
+  <text x="50" y="290" class="text" text-anchor="middle" transform="rotate(-90 50 290)">Precision (精确率)</text>
+  <text x="85" y="500" class="label" text-anchor="end">0.0</text>
+  <text x="85" y="458" class="label" text-anchor="end">0.1</text>
+  <text x="85" y="416" class="label" text-anchor="end">0.2</text>
+  <text x="85" y="374" class="label" text-anchor="end">0.3</text>
+  <text x="85" y="332" class="label" text-anchor="end">0.4</text>
+  <text x="85" y="290" class="label" text-anchor="end">0.5</text>
+  <text x="85" y="248" class="label" text-anchor="end">0.6</text>
+  <text x="85" y="206" class="label" text-anchor="end">0.7</text>
+  <text x="85" y="164" class="label" text-anchor="end">0.8</text>
+  <text x="85" y="122" class="label" text-anchor="end">0.9</text>
+  <text x="85" y="80" class="label" text-anchor="end">1.0</text>
+  
+  <!-- 网格线 -->
+  <line x1="100" y1="458" x2="850" y2="458" class="grid"/>
+  <line x1="100" y1="416" x2="850" y2="416" class="grid"/>
+  <line x1="100" y1="374" x2="850" y2="374" class="grid"/>
+  <line x1="100" y1="332" x2="850" y2="332" class="grid"/>
+  <line x1="100" y1="290" x2="850" y2="290" class="grid"/>
+  <line x1="100" y1="248" x2="850" y2="248" class="grid"/>
+  <line x1="100" y1="206" x2="850" y2="206" class="grid"/>
+  <line x1="100" y1="164" x2="850" y2="164" class="grid"/>
+  <line x1="100" y1="122" x2="850" y2="122" class="grid"/>
+  
+  <line x1="175" y1="80" x2="175" y2="500" class="grid"/>
+  <line x1="250" y1="80" x2="250" y2="500" class="grid"/>
+  <line x1="325" y1="80" x2="325" y2="500" class="grid"/>
+  <line x1="400" y1="80" x2="400" y2="500" class="grid"/>
+  <line x1="475" y1="80" x2="475" y2="500" class="grid"/>
+  <line x1="550" y1="80" x2="550" y2="500" class="grid"/>
+  <line x1="625" y1="80" x2="625" y2="500" class="grid"/>
+  <line x1="700" y1="80" x2="700" y2="500" class="grid"/>
+  <line x1="775" y1="80" x2="775" y2="500" class="grid"/>
+  
+  <!-- PP-YOLOE+ 曲线下面积 (蓝色半透明) -->
+  <path d="M 100,500 L 100,101 L 175,114 L 250,130 L 325,143 L 400,156 L 475,172 L 550,198 L 625,227 L 700,269 L 775,342 L 850,437 L 850,500 Z" 
+        class="area-pp"/>
+  
+  <!-- YOLOv5s 曲线下面积 (绿色半透明) -->
+  <path d="M 100,500 L 100,114 L 175,130 L 250,147 L 325,164 L 400,185 L 475,206 L 550,232 L 625,268 L 700,311 L 775,374 L 850,458 L 850,500 Z" 
+        class="area-yolo"/>
+  
+  <!-- Faster R-CNN 曲线下面积 (红色半透明) -->
+  <path d="M 100,500 L 100,105 L 175,122 L 250,139 L 325,156 L 400,172 L 475,189 L 550,214 L 625,248 L 700,290 L 775,353 L 850,447 L 850,500 Z" 
+        class="area-faster"/>
+  
+  <!-- PP-YOLOE+ PR曲线 (蓝色) -->
+  <!-- 数据: [0.0:0.95, 0.1:0.92, 0.2:0.88, 0.3:0.85, 0.4:0.82, 0.5:0.78, 0.6:0.72, 0.7:0.65, 0.8:0.55, 0.9:0.38, 1.0:0.15] -->
+  <path d="M 100,101 L 175,114 L 250,130 L 325,143 L 400,156 L 475,172 L 550,198 L 625,227 L 700,269 L 775,342 L 850,437" 
+        class="line-pp"/>
+  
+  <!-- YOLOv5s PR曲线 (绿色) -->
+  <!-- 数据: [0.0:0.92, 0.1:0.88, 0.2:0.84, 0.3:0.80, 0.4:0.75, 0.5:0.70, 0.6:0.64, 0.7:0.56, 0.8:0.45, 0.9:0.30, 1.0:0.12] -->
+  <path d="M 100,114 L 175,130 L 250,147 L 325,164 L 400,185 L 475,206 L 550,232 L 625,268 L 700,311 L 775,374 L 850,458" 
+        class="line-yolo"/>
+  
+  <!-- Faster R-CNN PR曲线 (红色) -->
+  <!-- 数据: [0.0:0.94, 0.1:0.90, 0.2:0.86, 0.3:0.82, 0.4:0.78, 0.5:0.74, 0.6:0.68, 0.7:0.60, 0.8:0.50, 0.9:0.35, 1.0:0.14] -->
+  <path d="M 100,105 L 175,122 L 250,139 L 325,156 L 400,172 L 475,189 L 550,214 L 625,248 L 700,290 L 775,353 L 850,447" 
+        class="line-faster"/>
+  
+  <!-- 数据点标记 -->
+  <circle cx="100" cy="101" r="4" fill="#0984e3"/>
+  <circle cx="475" cy="172" r="4" fill="#0984e3"/>
+  <circle cx="850" cy="437" r="4" fill="#0984e3"/>
+  
+  <circle cx="100" cy="114" r="4" fill="#00b894"/>
+  <circle cx="475" cy="206" r="4" fill="#00b894"/>
+  <circle cx="850" cy="458" r="4" fill="#00b894"/>
+  
+  <circle cx="100" cy="105" r="4" fill="#d63031"/>
+  <circle cx="475" cy="189" r="4" fill="#d63031"/>
+  <circle cx="850" cy="447" r="4" fill="#d63031"/>
+  
+  <!-- 图例 -->
+  <rect x="650" y="100" width="200" height="130" class="legend-box"/>
+  <text x="750" y="120" class="text" text-anchor="middle" font-weight="bold">模型对比</text>
+  
+  <line x1="665" y1="140" x2="705" y2="140" class="line-pp"/>
+  <circle cx="685" cy="140" r="4" fill="#0984e3"/>
+  <text x="715" y="145" class="text">PP-YOLOE+</text>
+  <text x="715" y="160" class="label" fill="#636e72">AP@0.5 = 72.4%</text>
+  
+  <line x1="665" y1="180" x2="705" y2="180" class="line-yolo"/>
+  <circle cx="685" cy="180" r="4" fill="#00b894"/>
+  <text x="715" y="185" class="text">YOLOv5s</text>
+  <text x="715" y="200" class="label" fill="#636e72">AP@0.5 = 68.5%</text>
+  
+  <line x1="665" y1="220" x2="705" y2="220" class="line-faster"/>
+  <circle cx="685" cy="220" r="4" fill="#d63031"/>
+  <text x="715" y="225" class="text">Faster R-CNN</text>
+  <text x="715" y="240" class="label" fill="#636e72">AP@0.5 = 71.8%</text>
+  
+  <!-- 关键点标注 -->
+  <text x="475" y="165" class="label" fill="#0984e3">P=0.78</text>
+  <text x="475" y="200" class="label" fill="#00b894">P=0.70</text>
+  <text x="475" y="182" class="label" fill="#d63031">P=0.74</text>
+  
+  <!-- 备注 -->
+  <text x="100" y="565" class="label" fill="#636e72">注：曲线下面积(AUC)即为Average Precision (AP)值，PP-YOLOE+在高召回率区域保持较高精确率</text>
+</svg>

@@ -1,0 +1,20 @@
+metric: COCO
+num_classes: 1  # NightOwls数据集只有行人一个类别
+
+TrainDataset:
+  !COCODataSet
+    image_dir: images/train
+    anno_path: annotations/instances_train.json
+    dataset_dir: dataset/nightowls
+    data_fields: ['image', 'gt_bbox', 'gt_class', 'is_crowd']
+
+EvalDataset:
+  !COCODataSet
+    image_dir: images/val
+    anno_path: annotations/instances_val.json
+    dataset_dir: dataset/nightowls
+
+TestDataset:
+  !ImageFolder
+    anno_path: dataset/nightowls/annotations/instances_val.json
+    dataset_dir: dataset/nightowls
